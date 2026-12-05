@@ -155,6 +155,7 @@
 <button class="service sadi" data-action="sadi" data-name="SADI AND RESUME"><span class="glyph">💒</span><span><div class="title" data-i18n>SADI AND<br>RESUME</div><div class="sub" data-i18n>Resume | Card Share<br>PDF | WhatsApp</div></span><span class="arrow">›</span></button>
 <button class="service bill" data-action="bill" data-name="BILL GENERATE"><span class="glyph">🧾</span><span><div class="title" data-i18n>BILL<br>GENERATE</div><div class="sub" data-i18n>Bill | Invoice<br>PDF | WhatsApp</div></span><span class="arrow">›</span></button>
 <button class="service loc" data-action="loc" data-name="LOCATION SHARING"><span class="glyph">📍</span><span><div class="title" data-i18n>LOCATION<br>SHARING</div><div class="sub" data-i18n>ON | OFF<br>Live Location</div></span><span class="arrow">›</span></button>
+<button class="service rtpsjson" data-action="rtpsjson" data-name="RTPS JSON GENERATOR"><span class="glyph">📤</span><span><div class="title" data-i18n>RTPS JSON<br>GENERATOR</div><div class="sub" data-i18n>JSON | Send Extension<br>Profile Auto-Fill</div></span><span class="arrow">›</span></button>
 </section>
 <section class="toolView" id="toolView" aria-hidden="true"><div class="toolBar"><button id="backDashboard" type="button">← Back</button><strong id="toolTitle">All Card</strong></div><iframe class="toolPageFrame" id="toolFrame" title="All Print service tool" sandbox="allow-scripts allow-downloads allow-modals allow-forms allow-same-origin"></iframe></section>
 <section class="coming" id="coming"></section>
@@ -590,7 +591,8 @@ const TH={
  sadi:{a:'#c2255c',d:'#821a3e',l:'#f783ac',t:'#fff0f6',i:'💒',br:'12px',box:'top',  hs:'none',pb:'10px',grad:1},
  noncreamy:{a:'#a8642b',d:'#6b3a14',l:'#e0a56e',t:'#fbf4ec',i:'📜',br:'12px',box:'top',  hs:'none',pb:'10px',grad:1},
  bill:{a:'#0e7490',d:'#0a4d63',l:'#5ccbe3',t:'#ecfafd',i:'🧾',br:'12px',box:'top',  hs:'none',pb:'10px',grad:1},
- loc:{a:'#059669',d:'#065f46',l:'#6ee7b7',t:'#ecfdf5',i:'📍',br:'12px',box:'top',  hs:'none',pb:'10px',grad:1}
+ loc:{a:'#059669',d:'#065f46',l:'#6ee7b7',t:'#ecfdf5',i:'📍',br:'12px',box:'top',  hs:'none',pb:'10px',grad:1},
+ rtpsjson:{a:'#174f91',d:'#0f3566',l:'#7fb2ec',t:'#eef4fc',i:'📤',br:'12px',box:'top',  hs:'none',pb:'10px',grad:1}
 };
 window.apThemes=TH;
 /* ===== Laptop: kisi bhi tool me file drag & drop (sahi upload box me apne aap chali jaati hai) ===== */
@@ -706,10 +708,10 @@ let panSource="";/* pan -> tools/pan.html (on-demand) */
 function showTool(which, push=true){
   currentTool=which;
   document.getElementById('drawer').classList.remove('open');
-  document.getElementById('toolTitle').textContent=which==='aadhaar'?'🪪 Aadhaar Services':which==='voter'?'🗳️ Voter ID Services':which==='eshram'?'👷 E-Shram Card':which==='pan'?'▤ PAN Card Auto Cutter':which==='manualpan'?'✍️ Manual PAN':which==='ippb-atm'?'💳 IPPB ATM CARD':which==='apaar'?'🎓 APAAR ID Services':which==='ayushman'?'🌿 Ayushman Card':which==='kisan'?'🌾 Kisan Card':which==='passport'?'📷 Passport Photo':which==='photoedit'?'📝 Photo & PDF Text Editor':which==='interest'?'🧮 Interest Calculator Pro':which==='noncreamy'?'📜 RTPS DOCUMENT READY':which==='sadi'?'💒 SADI AND RESUME':which==='bill'?'🧾 BILL GENERATE':which==='loc'?'📍 LOCATION SHARING':'🏦 IPPB PASSBOOK';
+  document.getElementById('toolTitle').textContent=which==='aadhaar'?'🪪 Aadhaar Services':which==='voter'?'🗳️ Voter ID Services':which==='eshram'?'👷 E-Shram Card':which==='pan'?'▤ PAN Card Auto Cutter':which==='manualpan'?'✍️ Manual PAN':which==='ippb-atm'?'💳 IPPB ATM CARD':which==='apaar'?'🎓 APAAR ID Services':which==='ayushman'?'🌿 Ayushman Card':which==='kisan'?'🌾 Kisan Card':which==='passport'?'📷 Passport Photo':which==='photoedit'?'📝 Photo & PDF Text Editor':which==='interest'?'🧮 Interest Calculator Pro':which==='noncreamy'?'📜 RTPS DOCUMENT READY':which==='rtpsjson'?'📤 RTPS JSON GENERATOR':which==='sadi'?'💒 SADI AND RESUME':which==='bill'?'🧾 BILL GENERATE':which==='loc'?'📍 LOCATION SHARING':'🏦 IPPB PASSBOOK';
   // Har open par naya source load karein: purane tool ka iframe/state reuse na ho.
   toolFrame.srcdoc='<body style="font-family:Arial;padding:40px;text-align:center;color:#0755c9"><h3>Loading…</h3></body>';
-  const __tf={aadhaar:'aadhaar',voter:'voter',eshram:'eshram',pan:'pan',manualpan:'manualpan',apaar:'apaar',ayushman:'ayushman',kisan:'kisan',passport:'passport',photoedit:'photoedit',interest:'interest',noncreamy:'noncreamy',sadi:'sadi',bill:'bill',loc:'loc','ippb-atm':'atm'}[which]||'ippb';
+  const __tf={aadhaar:'aadhaar',voter:'voter',eshram:'eshram',pan:'pan',manualpan:'manualpan',apaar:'apaar',ayushman:'ayushman',kisan:'kisan',passport:'passport',photoedit:'photoedit',interest:'interest',noncreamy:'noncreamy',sadi:'sadi',bill:'bill',loc:'loc',rtpsjson:'rtpsjson','ippb-atm':'atm'}[which]||'ippb';
   toolView.setAttribute('data-theme',__tf);
   window.apLoadTool(__tf).then(src=>{if(currentTool===which){let __s=window.apThemeInject?window.apThemeInject(__tf,src):src;if(__tf==='interest'){const __u=G.cur||{};const __n=String(__u.name||__u.uid||__u.mobile||'User');__s=__s.replace('<head>','<head><script>window.__apUser='+JSON.stringify(__n).replace(/</g,'\\u003c')+';<\/script>')}toolFrame.srcdoc=(window.apI18nInject?window.apI18nInject(__s):__s)}}).catch(()=>{if(currentTool===which)toolFrame.srcdoc='<body style="font-family:Arial;padding:30px;text-align:center"><h3>Tool load nahi hua</h3><p>Internet check karke dobara kholein.</p></body>'});
   toolView.classList.add('show');toolView.setAttribute('aria-hidden','false');
@@ -737,6 +739,7 @@ document.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('cl
   else if(btn.dataset.action==='sadi')showTool('sadi');
   else if(btn.dataset.action==='bill')showTool('bill');
   else if(btn.dataset.action==='loc')showTool('loc');
+  else if(btn.dataset.action==='rtpsjson')showTool('rtpsjson');
   else if(btn.dataset.action==='voter' || btn.dataset.name==='Voter ID Services')showTool('voter');
   else if(btn.dataset.action==='eshram')showTool('eshram');
   else if(btn.dataset.action==='ippb')showTool('ippb');
@@ -796,10 +799,10 @@ SB.waLink=(mobile,msg)=>{let m=String(mobile||'').replace(/\D/g,'');if(m.length=
 SB.copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}};
 
 /* ---------- Access control: kaun sa user kaun sa section chala sakta hai ---------- */
-SB.SECS=[{k:'aadhaar',n:'🪪 Aadhaar Services'},{k:'pan',n:'▤ PAN Card Services',sub:[{k:'pan_uti',n:'UTI PAN'},{k:'pan_nsdl',n:'NSDL PAN'},{k:'pan_manual',n:'Manual PAN'}]},{k:'voter',n:'🗳️ Voter ID Services'},{k:'apaar',n:'🎓 APAAR ID Services'},{k:'ayushman',n:'🌿 Ayushman Card'},{k:'ippb',n:'🏦 IPPB Passbook'},{k:'ippb-atm',n:'💳 IPPB ATM Card'},{k:'print-manager',n:'🖨️ Print Manager'},{k:'abha',n:'ABHA Card (jald aayega)'},{k:'eshram',n:'👷 E-Shram & Labour Card'},{k:'dl',n:'Driving Licence & RC (jald aayega)'},{k:'farmer',n:'🌾 Farmer / Kisan Card'},{k:'passport',n:'📷 Passport Photo'},{k:'photoedit',n:'📝 Photo & PDF Text Editor'},{k:'interest',n:'🧮 Interest Calculator Pro'},{k:'noncreamy',n:'📜 RTPS DOCUMENT READY'},{k:'sadi',n:'💒 SADI AND RESUME'},{k:'bill',n:'🧾 BILL GENERATE'},{k:'loc',n:'📍 LOCATION SHARING'}];
+SB.SECS=[{k:'aadhaar',n:'🪪 Aadhaar Services'},{k:'pan',n:'▤ PAN Card Services',sub:[{k:'pan_uti',n:'UTI PAN'},{k:'pan_nsdl',n:'NSDL PAN'},{k:'pan_manual',n:'Manual PAN'}]},{k:'voter',n:'🗳️ Voter ID Services'},{k:'apaar',n:'🎓 APAAR ID Services'},{k:'ayushman',n:'🌿 Ayushman Card'},{k:'ippb',n:'🏦 IPPB Passbook'},{k:'ippb-atm',n:'💳 IPPB ATM Card'},{k:'print-manager',n:'🖨️ Print Manager'},{k:'abha',n:'ABHA Card (jald aayega)'},{k:'eshram',n:'👷 E-Shram & Labour Card'},{k:'dl',n:'Driving Licence & RC (jald aayega)'},{k:'farmer',n:'🌾 Farmer / Kisan Card'},{k:'passport',n:'📷 Passport Photo'},{k:'photoedit',n:'📝 Photo & PDF Text Editor'},{k:'interest',n:'🧮 Interest Calculator Pro'},{k:'noncreamy',n:'📜 RTPS DOCUMENT READY'},{k:'sadi',n:'💒 SADI AND RESUME'},{k:'bill',n:'🧾 BILL GENERATE'},{k:'loc',n:'📍 LOCATION SHARING'},{k:'rtpsjson',n:'📤 RTPS JSON GENERATOR'}];
 SB.ALLK=SB.SECS.flatMap(x=>[x.k].concat((x.sub||[]).map(y=>y.k))).concat(['apaaredit']);
-SB.NEWK=['photoedit','interest'];SB.NEWK3=['noncreamy'];SB.NEWK4=['sadi'];SB.NEWK5=['bill'];SB.NEWK6=['loc'];/* naye sections: purani saved list me bhi default ON (jab tak admin dobara save na kare) */
-SB.fixP=(l,v)=>{let r=l;if(!(v>=2))r=r.concat(SB.NEWK.filter(k=>!r.includes(k)));if(!(v>=3))r=r.concat(SB.NEWK3.filter(k=>!r.includes(k)));if(!(v>=4))r=r.concat(SB.NEWK4.filter(k=>!r.includes(k)));if(!(v>=5))r=r.concat(SB.NEWK5.filter(k=>!r.includes(k)));if(!(v>=6))r=r.concat(SB.NEWK6.filter(k=>!r.includes(k)));return r};
+SB.NEWK=['photoedit','interest'];SB.NEWK3=['noncreamy'];SB.NEWK4=['sadi'];SB.NEWK5=['bill'];SB.NEWK6=['loc'];SB.NEWK7=['rtpsjson'];/* naye sections: purani saved list me bhi default ON (jab tak admin dobara save na kare) */
+SB.fixP=(l,v)=>{let r=l;if(!(v>=2))r=r.concat(SB.NEWK.filter(k=>!r.includes(k)));if(!(v>=3))r=r.concat(SB.NEWK3.filter(k=>!r.includes(k)));if(!(v>=4))r=r.concat(SB.NEWK4.filter(k=>!r.includes(k)));if(!(v>=5))r=r.concat(SB.NEWK5.filter(k=>!r.includes(k)));if(!(v>=6))r=r.concat(SB.NEWK6.filter(k=>!r.includes(k)));if(!(v>=7))r=r.concat(SB.NEWK7.filter(k=>!r.includes(k)));return r};
 SB.defP=d=>{const s=(d&&d.settings)||{};return Array.isArray(s.defPerms)?SB.fixP(s.defPerms,s.defPermsV):SB.ALLK};
 SB.perms=(u,d)=>Array.isArray(u.perms)?SB.fixP(u.perms,u.permsV):SB.defP(d);
 SB.permBoxes=sel=>SB.SECS.map(x=>'<label class="sbPm"><input type="checkbox" class="sbPerm" value="'+x.k+'" '+(sel.includes(x.k)?'checked':'')+'> '+x.n+'</label>'+(x.sub?'<div class="sbPmSub">'+x.sub.map(y=>'<label class="sbPm"><input type="checkbox" class="sbPerm" value="'+y.k+'" '+(sel.includes(y.k)?'checked':'')+'> '+y.n+'</label>').join('')+'</div>':'')).join('');
@@ -917,7 +920,7 @@ SB.openUser=async uid=>{const d=await SB.get(),u=d.users.find(x=>x.uid===uid);if
   (u.devs.length?u.devs.map(x=>'<div class="sbDev"><span>'+pmEsc(x.info||'Device')+'<br><small>Last: '+SB.fmtDT(x.last)+(x.tok?' • logged in':' • logged out')+'</small></span><button type="button" class="admBtn danger" data-sb="devdel" data-id="'+pmEsc(uid)+'" data-v="'+pmEsc(x.id)+'">Hatayein</button></div>').join(''):'<p class="admHint"><i>Abhi koi device bound nahi.</i></p>')+
   '<div class="admRow"><button type="button" class="admBtn" data-sb="devrst" data-id="'+pmEsc(uid)+'">📱 Sab device reset</button><button type="button" class="admBtn" data-sb="lout" data-id="'+pmEsc(uid)+'">🚪 Force Logout</button></div></div>'+
   '<div class="sbSec"><b>🔐 Access — kaun-kaun se section chalega</b><p class="admHint">Jo ✔ hai wahi user ko khulega, baaki par 🔒 lagega. Save ke baad user par 15 second me lag jata hai.</p><div class="admRow"><button type="button" class="admBtn" data-sb="pmall">Sab ON</button><button type="button" class="admBtn" data-sb="pmnone">Sab OFF</button><button type="button" class="admBtn" data-sb="pmdef">Default</button></div><div class="sbPmBox">'+SB.permBoxes(SB.perms(u,d))+'</div><div class="admRow"><button type="button" class="admBtn go" data-sb="pmsave" data-id="'+pmEsc(uid)+'">💾 Access save karein</button></div></div>'+
-  '<div class="sbSec"><b>👤 Details</b><label>Naam</label><input type="text" id="mName" value="'+pmEsc(u.name)+'"><label>Email</label><input type="text" id="mMail" value="'+pmEsc(u.email||'')+'">'+
+  '<div class="sbSec"><b>👤 Details</b><label>Naam</label><input type="text" id="mName" value="'+pmEsc(u.name)+'"><label>Email</label><input type="text" id="mMail" value="'+pmEsc(u.email||'')+'"><label>Extension User ID <small>(khali = mobile number)</small></label><input type="text" id="mExt" placeholder="'+pmEsc(u.uid)+'" value="'+pmEsc(u.extId||'')+'" autocapitalize="characters">'+
   '<div class="admRow"><button type="button" class="admBtn go" data-sb="uinfo" data-id="'+pmEsc(uid)+'">💾 Save</button></div></div>'+
   '<div class="admRow"><button type="button" class="admBtn '+(u.blocked?'go':'danger')+'" data-sb="blk" data-id="'+pmEsc(uid)+'">'+(u.blocked?'✅ Unblock karein':'🚫 Block karein')+'</button><button type="button" class="admBtn danger" data-sb="udel" data-id="'+pmEsc(uid)+'">🗑 Delete User</button></div>'+
   '<div class="sbSec"><b>📜 Activity</b><div class="sbLog">'+((u.log||[]).slice(0,10).map(l=>'<div>'+SB.fmtDT(l.t)+' — '+pmEsc(l.e)+'</div>').join('')||'<i>Abhi kuch nahi</i>')+'</div></div>')};
@@ -1018,14 +1021,14 @@ SB.act=async b=>{const a=b.dataset.sb,id=b.dataset.id;
   case 'pwmob':await SB.mutUser(id,u=>{u.ph=SB.hash(u.uid,u.uid);u.devs.forEach(x=>x.tok=null);SB.log(u,'Password = mobile number')},'✓ Password ab mobile number hai');break;
   case 'pmall':case 'pmnone':document.querySelectorAll('#sbModal .sbPerm').forEach(i=>i.checked=(a==='pmall'));break;
   case 'pmdef':{const d=await SB.get(),L=SB.defP(d);document.querySelectorAll('#sbModal .sbPerm').forEach(i=>i.checked=L.includes(i.value));break}
-  case 'pmsave':{const L=[...document.querySelectorAll('#sbModal .sbPerm:checked')].map(i=>i.value);await SB.mutUser(id,u=>{u.perms=L;u.permsV=6;SB.log(u,'Access badla: '+L.filter(k=>SB.SECS.some(x=>x.k===k)).length+' section')},'✓ Access save ho gaya');break}
-  case 'dpsave':{const L=[...document.querySelectorAll('#sbDefPerm .sbPerm:checked')].map(i=>i.value);await SB.tx(async d=>{d.settings.defPerms=L;d.settings.defPermsV=6});admToast('✓ Default access save ho gaya');break}
+  case 'pmsave':{const L=[...document.querySelectorAll('#sbModal .sbPerm:checked')].map(i=>i.value);await SB.mutUser(id,u=>{u.perms=L;u.permsV=7;SB.log(u,'Access badla: '+L.filter(k=>SB.SECS.some(x=>x.k===k)).length+' section')},'✓ Access save ho gaya');break}
+  case 'dpsave':{const L=[...document.querySelectorAll('#sbDefPerm .sbPerm:checked')].map(i=>i.value);await SB.tx(async d=>{d.settings.defPerms=L;d.settings.defPermsV=7});admToast('✓ Default access save ho gaya');break}
   case 'maxd':await SB.mutUser(id,u=>{u.maxDev=+b.dataset.n;if(u.devs.length>u.maxDev){u.devs.sort((a,c)=>(c.last||0)-(a.last||0));u.devs=u.devs.slice(0,u.maxDev)}SB.log(u,'Device limit = '+u.maxDev)},'✓ Device limit set ho gayi');break;
   case 'devdel':await SB.mutUser(id,u=>{u.devs=u.devs.filter(x=>x.id!==b.dataset.v);SB.log(u,'Admin ne ek device hataya')},'✓ Device hata diya');break;
   case 'devrst':if(!confirm('Device reset karein? User naye device se login kar payega (purana device logout ho jayega).'))return;
    await SB.mutUser(id,u=>{u.devs=[];SB.log(u,'Admin ne sab device reset kiye')},'✓ Device reset ho gaya');break;
   case 'lout':await SB.mutUser(id,u=>{u.devs.forEach(x=>x.tok=null);SB.log(u,'Admin ne force logout kiya')},'✓ User logout ho gaya');break;
-  case 'uinfo':{const n=SB.v('mName');if(n.length<2)return admToast('Naam likhein',1);await SB.mutUser(id,u=>{u.name=n;u.email=SB.v('mMail')},'✓ Save ho gaya');break}
+  case 'uinfo':{const n=SB.v('mName');if(n.length<2)return admToast('Naam likhein',1);await SB.mutUser(id,u=>{u.name=n;u.email=SB.v('mMail');const ex=SB.v('mExt').toUpperCase();if(ex&&!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(ex))throw new Error('Extension ID galat (3-32 akshar: A-Z, 0-9, _ -)');u.extId=ex},'✓ Save ho gaya');break}
   case 'blk':await SB.mutUser(id,u=>{u.blocked=!u.blocked;if(u.blocked)u.devs.forEach(x=>x.tok=null);SB.log(u,u.blocked?'Admin ne block kiya':'Admin ne unblock kiya')},'✓ Update ho gaya');break;
   case 'udel':if(!confirm('User permanently delete karein?'))return;await SB.tx(async d=>{d.users=d.users.filter(x=>x.uid!==id)});SB.closeModal();admToast('User delete ho gaya');admRender();break;
   case 'csv':{const d=await SB.get(),q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"',rows=[['User ID','Name','Email','Plan','Expiry','Status','Device','Last login'].map(q).join(',')];
@@ -2047,6 +2050,134 @@ renderHist();
 </scr@@ipt>
 </body>
 </html>
+</script>
+<script>
+/* ===== RTPS JSON GENERATOR -> Send Extension =====
+   JSON, Extension wale Firebase (rtps-license-manager) ke Inbox me jata hai:
+     inbox/{USERID}/items/{id}  (JSON)   +   inboxLog/{id} (Admin ki list: naam, mobile, gaon, status)
+   USERID = Admin me user ke "Extension User ID" (khali ho to login user ka mobile number). */
+(function(){
+ var CFG={apiKey:'AIzaSyCz-bfoFGPV1CVYJbCMfI3i8gm8Dy-ARJs',authDomain:'rtps-license-manager.firebaseapp.com',projectId:'rtps-license-manager'};
+ function rtpsApp(){try{return firebase.app('rtps')}catch(e){return firebase.initializeApp(CFG,'rtps')}}
+ window.apRtpsSend=async function(jsonStr,meta){
+  var u=(typeof G!=='undefined'&&G.cur)?G.cur:null;
+  if(!u||!u.uid)throw new Error('पहले अपनी ID से login करें।');
+  if(!window.firebase)throw new Error('Firebase लोड नहीं हुआ। इंटरनेट देखें।');
+  if(!navigator.onLine)throw new Error('इंटरनेट बंद है।');
+  if(String(jsonStr||'').length>800000)throw new Error('JSON बहुत बड़ा है।');
+  var ext='';try{var dd=await SB.get(),me=dd.users.find(function(x){return x.uid===u.uid});ext=String((me&&me.extId)||u.extId||'').trim()}catch(e){ext=String(u.extId||'').trim()}
+  var uid=String(ext||u.uid).trim().toUpperCase(),app=rtpsApp(),au=app.auth();
+  if(!au.currentUser)await au.signInAnonymously();
+  var db=app.firestore(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),now=Date.now();
+  meta=meta||{};
+  var log={uid:uid,senderName:String(u.name||''),name:String(meta.name||'').slice(0,80),mobile:String(meta.mobile||'').slice(0,15),village:String(meta.village||'').slice(0,80),profile:String(meta.profile||'').slice(0,80),status:'sent',createdAt:now};
+  var item={json:String(jsonStr),logId:id,profile:log.profile,createdAt:now};
+  try{
+   var b=db.batch();
+   b.set(db.doc('inbox/'+uid+'/items/'+id),item);
+   b.set(db.doc('inboxLog/'+id),log);
+   await b.commit();
+  }catch(e){
+   if(e&&e.code==='permission-denied')throw new Error('यह User ID ('+uid+') Extension के License Manager में नहीं मिली, या Firebase Rules अभी Publish नहीं हुए।');
+   throw e;
+  }
+  return {uid:uid,id:id};
+ };
+})();
+</script>
+<script type="text/plain" id="tool-rtpsjson"><!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTPS Mobile JSON Generator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,'Noto Sans Devanagari',sans-serif;padding:16px}.wrap{max-width:620px;margin:auto;background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 22px #17203318}h1{font-size:22px;margin:0 0 6px;color:#174f91}.sub{font-size:13px;color:#5d6878;margin:0 0 18px}.section{font-weight:700;color:#174f91;border-bottom:1px solid #e6ebf2;padding:12px 0 7px;margin:8px 0}.field{margin:12px 0}label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}input,select{width:100%;padding:12px;border:1px solid #cbd4e1;border-radius:8px;font-size:16px;background:#fff}input:focus,select:focus{outline:2px solid #b8d7ff;border-color:#3985d6}.hint{font-size:12px;color:#667085;margin-top:4px}.btn{width:100%;border:0;border-radius:9px;background:#087443;color:white;font-weight:700;font-size:16px;padding:14px;margin-top:18px}.btn.send{background:#174f91;margin-top:10px}.btn[disabled]{opacity:.6}.note{font-size:12px;color:#536174;line-height:1.5;margin-top:12px}#msg{display:none;margin-top:14px;padding:12px;border-radius:9px;font-size:14px;font-weight:700;line-height:1.5}#msg.ok{display:block;background:#e7f8ee;color:#087443}#msg.err{display:block;background:#fdecec;color:#b42318}
+</style>
+</head>
+<body><main class="wrap">
+<h1>RTPS Mobile JSON Generator</h1><p class="sub">जानकारी भरें। JSON फाइल डाउनलोड करें, या <b>Send Extension</b> दबाकर सीधे अपने PC के Extension में भेजें।</p>
+<div class="field"><label for="profile">Profile Name / प्रोफाइल का नाम</label><input id="profile" value="RTPS Profile" placeholder="जैसे: Ramesh Kumar"></div>
+<div class="section">आवेदक का विवरण / Applicant Details</div>
+<div class="field"><label for="gender">Gender / लिंग</label><select id="gender"><option value="">Select Gender</option><option value="male">पुरुष / Male</option><option value="female">स्त्री / Female</option><option value="third">तृतीय लिंग / Third Gender</option></select></div>
+<div class="field"><label for="nameEn">Name of Applicant (English)</label><input id="nameEn" autocomplete="name"></div>
+<div class="field"><label for="nameHi">आवेदक / आवेदिका का नाम (हिंदी)</label><input id="nameHi"></div>
+<div class="field"><label for="fatherEn">Name of Father (English)</label><input id="fatherEn"></div>
+<div class="field"><label for="fatherHi">पिता का नाम (हिंदी)</label><input id="fatherHi"></div>
+<div class="field"><label for="motherEn">Name of Mother (English)</label><input id="motherEn"></div>
+<div class="field"><label for="motherHi">माता का नाम (हिंदी)</label><input id="motherHi"></div>
+<div class="field"><label for="husbandEn">Name of Husband (English)</label><input id="husbandEn"></div>
+<div class="field"><label for="husbandHi">पति का नाम (हिंदी)</label><input id="husbandHi"></div>
+<div class="section">संपर्क विवरण / Contact Details</div>
+<div class="field"><label for="mobile">Mobile No. of Applicant / मोबाइल नंबर</label><input id="mobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"></div>
+<div class="field"><label for="email">Email of Applicant / ईमेल आईडी</label><input id="email" type="email" placeholder="name@example.com"></div>
+<div class="section">पता / Address</div>
+<div class="field"><label for="village">ग्राम (Village) / मोहल्ला (Town)</label><input id="village" placeholder="हिंदी या English में एक ही बार लिखें"><div class="hint">आप जिस भाषा में लिखेंगे, उसी भाषा में RTPS फॉर्म में भरा जाएगा।</div></div>
+<button class="btn" id="download" type="button">JSON फाइल डाउनलोड करें</button>
+<button class="btn send" id="send" type="button">📤 Send Extension</button>
+<div id="msg" role="status"></div>
+<p class="note">Send Extension: JSON आपकी User ID के Inbox में जाता है। PC बंद हो तो भी सुरक्षित रहता है, और PC/Chrome चालू होने पर Extension में अपने-आप सेव हो जाता है। पुरानी JSON डाउनलोड/Import सुविधा वैसी ही है।</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[​-‍﻿]/g,'').replace(/[\s_*:：\-\/().]+/g,'');
+function add(data,label,value,type='text',extra={}){if(value===undefined||value===null||String(value).trim()==='')return;data[norm(label)]={value,label,id:'',name:'',group:'',type,...extra};}
+function say(t,cls){const m=$('msg');m.textContent=t;m.className=cls||'';}
+function build(){
+ const profile=($('profile').value||'RTPS Profile').trim();const f={};
+ add(f,'Name of Applicant',$('nameEn').value);add(f,'आवेदक / आवेदिका का नाम',$('nameHi').value);
+ add(f,'Name of Father',$('fatherEn').value);add(f,'पिता का नाम',$('fatherHi').value);
+ add(f,'Name of Mother',$('motherEn').value);add(f,'माता का नाम',$('motherHi').value);
+ add(f,'Name of Husband',$('husbandEn').value);add(f,'पति का नाम',$('husbandHi').value);
+ add(f,'आवेदक का मोबाइल संख्या / Mobile No. of Applicant',$('mobile').value);
+ add(f,'आवेदक का ईमेल / Email of Applicant',$('email').value);
+ add(f,'ग्राम (Village) / मोहल्ला (Town)',$('village').value);
+ const gender=$('gender').value;
+ const fixedFields=[];
+ const fixed=(targetLabel,value,type='text',extra={})=>{
+   if(value===undefined||value===null||String(value).trim()==='')return;
+   fixedFields.push({targetLabel,value,type,...extra});
+ };
+ fixed('Name of Applicant',$('nameEn').value);
+ fixed('आवेदक / आवेदिका का नाम',$('nameHi').value);
+ fixed('Name of Father',$('fatherEn').value);
+ fixed('पिता का नाम',$('fatherHi').value);
+ fixed('Name of Mother',$('motherEn').value);
+ fixed('माता का नाम',$('motherHi').value);
+ fixed('Name of Husband',$('husbandEn').value);
+ fixed('पति का नाम',$('husbandHi').value);
+ fixed('आवेदक का मोबाइल संख्या / Mobile No. of Applicant',$('mobile').value);
+ fixed('आवेदक का ईमेल / Email of Applicant',$('email').value);
+ fixed('ग्राम (Village) / मोहल्ला (Town)',$('village').value);
+ if(gender){
+   const opts=[['male','पुरुष / Male'],['female','स्त्री / Female'],['third','तृतीय लिंग / Third Gender']];
+   for(const [v,label] of opts) fixedFields.push({targetLabel:label,type:'radio',checked:v===gender});
+ }
+ if(!fixedFields.length){say('कम से कम एक जानकारी भरें।','err');return null;}
+ const payload={exportedAt:new Date().toISOString(),version:'1.0',generator:'RTPS-MOBILE-GENERATOR-V1',profiles:{[profile]:{formData:{__rtpsFixedMapping:{version:1,fields:fixedFields}},photo:null,documents:[],savedAt:new Date().toISOString(),url:''}}};
+ const applicantName=($('nameEn').value||profile).trim();
+ const firstName=(applicantName.split(/\s+/)[0]||'RTPS').replace(/[^a-zA-Z0-9_-]/g,'');
+ const mobile=($('mobile').value||'0000000000').replace(/\D/g,'');
+ const meta={profile:profile,name:($('nameEn').value||$('nameHi').value||profile).trim(),mobile:($('mobile').value||'').replace(/\D/g,''),village:($('village').value||'').trim()};
+ return {payload,meta,fileName:(firstName||'RTPS')+' '+mobile+'.json'};
+}
+$('download').addEventListener('click',()=>{
+ const b=build();if(!b)return;
+ const blob=new Blob([JSON.stringify(b.payload,null,2)],{type:'application/json'});
+ if(window.parent&&window.parent.apSaveBlob){window.parent.apSaveBlob(blob,b.fileName);}
+ else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=b.fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+});
+$('send').addEventListener('click',async()=>{
+ const b=build();if(!b)return;
+ const btn=$('send');
+ if(!(window.parent&&window.parent.apRtpsSend)){say('Send सुविधा लोड नहीं हुई। ऐप दोबारा खोलें।','err');return;}
+ btn.disabled=true;say('भेज रहे हैं…','');
+ try{
+  const r=await window.parent.apRtpsSend(JSON.stringify(b.payload),b.meta);
+  say('✅ भेज दिया गया ('+r.uid+')। PC चालू होने पर Extension में अपने-आप सेव हो जाएगा।','ok');
+ }catch(e){say('❌ '+(e&&e.message||e),'err');}
+ btn.disabled=false;
+});
+</scr@@ipt></body></html>
 </script>
 <script type="text/plain" id="tool-loc"><!DOCTYPE html>
 <html lang="hi">
@@ -10733,7 +10864,7 @@ window.apSaveBlob=function(blob,name){var go=function(){var u=URL.createObjectUR
 /* Dashboard design: Admin (publicConfig/dashboard) jo set kare wahi dikhe */
 (function(){
  var CK='ap_c_dash',NM={'ABHA Card':'abha','E-Shram & Labour Card':'eshram','Driving Licence & RC':'dl','Farmer / Kisan Services':'kisan'};
- var COL={aadhaar:['#eaf2ff','#d3e4ff','#1d4ed8'],pan:['#e6f6ff','#cdebfb','#0e8ac8'],voter:['#f3ecff','#e3d6fb','#7c3aed'],apaar:['#e9f9ec','#d3f0d9','#16a34a'],ayushman:['#fff1e6','#fddcc2','#ea580c'],ippb:['#e3f6f6','#c9ecec','#0f8b8d'],'print-manager':['#e8eeff','#d3ddfb','#2f4fd8'],'ippb-atm':['#e4efff','#cfe2fb','#2563eb'],abha:['#e8f9ef','#d0f0dc','#16a34a'],eshram:['#f4edff','#e6d8fb','#9333ea'],dl:['#eefae8','#d9f2cd','#22a447'],kisan:['#fdf5df','#f8e7b4','#a16207'],passport:['#fff0e4','#fdd9bd','#ea580c'],photoedit:['#fdf5df','#f8e7b4','#b7791f'],interest:['#e6f9ef','#cdf0dd','#0f9d58'],noncreamy:['#faeee0','#f1d9bf','#a8642b'],sadi:['#fdeaf1','#f8d0e0','#c2255c'],bill:['#e3f7fb','#c6edf6','#0e7490'],loc:['#e4f8ef','#c4eedb','#047857']};
+ var COL={aadhaar:['#eaf2ff','#d3e4ff','#1d4ed8'],pan:['#e6f6ff','#cdebfb','#0e8ac8'],voter:['#f3ecff','#e3d6fb','#7c3aed'],apaar:['#e9f9ec','#d3f0d9','#16a34a'],ayushman:['#fff1e6','#fddcc2','#ea580c'],ippb:['#e3f6f6','#c9ecec','#0f8b8d'],'print-manager':['#e8eeff','#d3ddfb','#2f4fd8'],'ippb-atm':['#e4efff','#cfe2fb','#2563eb'],abha:['#e8f9ef','#d0f0dc','#16a34a'],eshram:['#f4edff','#e6d8fb','#9333ea'],dl:['#eefae8','#d9f2cd','#22a447'],kisan:['#fdf5df','#f8e7b4','#a16207'],passport:['#fff0e4','#fdd9bd','#ea580c'],photoedit:['#fdf5df','#f8e7b4','#b7791f'],interest:['#e6f9ef','#cdf0dd','#0f9d58'],noncreamy:['#faeee0','#f1d9bf','#a8642b'],rtpsjson:['#e8f0fb','#d0e1f7','#174f91'],sadi:['#fdeaf1','#f8d0e0','#c2255c'],bill:['#e3f7fb','#c6edf6','#0e7490'],loc:['#e4f8ef','#c4eedb','#047857']};
  function tk(b){var a=b.dataset.action;return a==='coming'?NM[b.dataset.name]:a}
  function enOf(h){try{var D=(window.apI18nData||{}).D||[],n=h.replace(/<br\s*\/?>/gi,'<br>');for(var i=0;i<D.length;i++){if(D[i][2]&&(D[i][2]===n||D[i][2]===h))return D[i][0]}}catch(e){}return h}
  function subIt(b,k,subs){if(k!=='loc')return;var t=b.querySelector('.sub');if(!t)return;if(t.dataset.o===undefined)t.dataset.o=enOf(t.innerHTML);var v=subs&&typeof subs[k]==='string'?subs[k].trim():'';

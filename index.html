@@ -2322,8 +2322,17 @@ function parse(raw){
   return d;
 }
 const bi=v=>{const i=v.lastIndexOf(' / ');return i<0?[v.trim(),'']:[v.slice(0,i).trim(),v.slice(i+3).trim()]};
-const fv=(t,label)=>{const m=t.match(new RegExp(label+'\\s*:\\s*(.*?)(?=\\s\\d{1,2}\\s*\\.\\s|$)'));return m?m[1].trim():''};
+const fv=(t,label)=>{const m=t.match(new RegExp(label+'\\s*:\\s*(.*?)(?=\\s*\\d{1,2}\\s*\\.\\s|$)'));return m?m[1].trim():''};
 const nm=v=>{const m=v.match(/^(.*?)\s*\(([^()]*)\)\s*$/);return m?[m[1].trim(),m[2].trim()]:[v.trim(),'']};
+const SUF=['कुमारी','कुमार','देवी','सिंह','राय','प्रसाद','यादव','पासवान','महतो','ठाकुर','साह','मंडल','शर्मा','वर्मा','खातून','पंडित','चौधरी','मिश्र','झा'];
+const fixHi=(hi,en)=>{ // PDF के टूटे अक्षर: शब्द के शुरू का ')' = 'रू'; अंग्रेज़ी में 2+ शब्द हों पर हिंदी जुड़ी हो तो सरनेम अलग करें
+ if(!hi)return hi;
+ hi=hi.replace(/(^|\s)\)(?=[\u0900-\u097F])/g,'$1रू');
+ if(en&&en.trim().split(/\s+/).length>1&&hi.trim().split(/\s+/).length===1){
+  for(const s of SUF){if(hi.length>s.length&&hi.endsWith(s)){hi=hi.slice(0,-s.length)+' '+s;break}}
+ }
+ return hi;
+};
 function parseApp(raw){ // आवेदन पावती + Form-XII
   let t=fix(raw.replace(/\s+/g,' '));
   t=t.replace(/([\u0915-\u0939])\s+([\u093E\u0940-\u094C])\s+/g,'$1$2 ');
@@ -2337,6 +2346,7 @@ function parseApp(raw){ // आवेदन पावती + Form-XII
   [d.father_hi,d.father_en]=nm(fv(t,'\\(Name of Father\\)'));
   [d.husband_hi,d.husband_en]=nm(fv(t,'\\(Name of Husband\\)'));
   [d.mother_hi,d.mother_en]=nm(fv(t,'\\(Name of Mother\\)'));
+  for(const k of ['name','father','husband','mother'])d[k+'_hi']=fixHi(d[k+'_hi'],d[k+'_en']);
   const gv=fv(t,'Gender');
   d.gender=(gv.match(/Male|Female|Transgender|Other/i)||[''])[0];
   if(d.gender)d.gender=d.gender[0].toUpperCase()+d.gender.slice(1).toLowerCase();
@@ -2368,6 +2378,7 @@ function merge(a,b){
     if((a._keep||[]).includes(k))continue;
     if(!o||/[A-Za-z]/.test(t||''))continue;
     if(!t){r[k]=o;continue}
+    if(skel(o).length<skel(t).length*0.75)continue; // OCR ने नाम अधूरा पढ़ा तो PDF वाला ही रखें
     if(bad(t)){if(sim(t,o)>=0.4)r[k]=o;continue}
     if(norm(t)!==norm(o)&&sim(t,o)>=0.6)r[k]=o;
   }

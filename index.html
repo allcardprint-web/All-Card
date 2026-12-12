@@ -2091,12 +2091,17 @@ renderHist();
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RTPS Mobile JSON Generator</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,'Noto Sans Devanagari',sans-serif;padding:16px}.wrap{max-width:620px;margin:auto;background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 22px #17203318}h1{font-size:22px;margin:0 0 6px;color:#174f91}.sub{font-size:13px;color:#5d6878;margin:0 0 18px}.section{font-weight:700;color:#174f91;border-bottom:1px solid #e6ebf2;padding:12px 0 7px;margin:8px 0}.field{margin:12px 0}label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}input,select{width:100%;padding:12px;border:1px solid #cbd4e1;border-radius:8px;font-size:16px;background:#fff}input:focus,select:focus{outline:2px solid #b8d7ff;border-color:#3985d6}.hint{font-size:12px;color:#667085;margin-top:4px}.btn{width:100%;border:0;border-radius:9px;background:#087443;color:white;font-weight:700;font-size:16px;padding:14px;margin-top:18px}.btn.send{background:#174f91;margin-top:10px}.btn[disabled]{opacity:.6}.note{font-size:12px;color:#536174;line-height:1.5;margin-top:12px}#msg{display:none;margin-top:14px;padding:12px;border-radius:9px;font-size:14px;font-weight:700;line-height:1.5}#msg.ok{display:block;background:#e7f8ee;color:#087443}#msg.err{display:block;background:#fdecec;color:#b42318}
-</style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:Arial,'Noto Sans Devanagari',sans-serif;padding:16px}.wrap{max-width:620px;margin:auto;background:#fff;border-radius:14px;padding:18px;box-shadow:0 4px 22px #17203318}h1{font-size:22px;margin:0 0 6px;color:#174f91}.sub{font-size:13px;color:#5d6878;margin:0 0 18px}.section{font-weight:700;color:#174f91;border-bottom:1px solid #e6ebf2;padding:12px 0 7px;margin:8px 0}.field{margin:12px 0}label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}input,select{width:100%;padding:12px;border:1px solid #cbd4e1;border-radius:8px;font-size:16px;background:#fff}input:focus,select:focus{outline:2px solid #b8d7ff;border-color:#3985d6}.hint{font-size:12px;color:#667085;margin-top:4px}.gender{display:flex;gap:12px;flex-wrap:wrap}.gender label{font-weight:400;display:flex;align-items:center;gap:6px}.gender input{width:auto}.btn{width:100%;border:0;border-radius:9px;background:#087443;color:white;font-weight:700;font-size:16px;padding:14px;margin-top:18px}.note{font-size:12px;color:#536174;line-height:1.5;margin-top:12px}
+.up{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 6px}.up .sb{width:auto;font-size:13px;font-weight:700;border:1px solid #174f91;background:#fff;color:#174f91;border-radius:8px;padding:7px 12px;margin:0;display:inline-block;cursor:pointer}.up .sb.p{background:#174f91;color:#fff}.up .sb:disabled{opacity:.45;cursor:default}#upMsg{font-size:12px;color:#536174;flex:1 1 100%;margin:0}#upMsg.w{color:#c4620a}
+#ovl{position:fixed;inset:0;background:#0f1a2cc9;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:99;color:#fff}#ovl.on{display:flex}.ring{position:relative;width:132px;height:132px}.ring i{position:absolute;inset:0;border-radius:50%;border:8px solid #ffffff30;border-top-color:#4fa3ff;animation:sp 1s linear infinite}.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px}#ovlTxt{font-size:15px;text-align:center;padding:0 20px}@keyframes sp{to{transform:rotate(360deg)}}
+.btn.send{background:#174f91;margin-top:10px}.send{background:#174f91;margin-top:10px}#msg{display:none;margin-top:14px;padding:12px;border-radius:9px;font-size:14px;font-weight:700;line-height:1.5}#msg.ok{display:block;background:#e7f8ee;color:#087443}#msg.err{display:block;background:#fdecec;color:#b42318}.btn[disabled]{opacity:.6}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></scr@@ipt>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></scr@@ipt>
 </head>
-<body><main class="wrap">
+<body><div id="ovl"><div class="ring"><i></i><b id="ovlPct">0%</b></div><div id="ovlTxt"></div></div>
+<main class="wrap">
 <h1>RTPS Mobile JSON Generator</h1><p class="sub">जानकारी भरें। JSON फाइल डाउनलोड करें, या <b>Send Extension</b> दबाकर सीधे अपने PC के Extension में भेजें।</p>
-<div class="field"><label for="profile">Profile Name / प्रोफाइल का नाम</label><input id="profile" value="RTPS Profile" placeholder="जैसे: Ramesh Kumar"></div>
+<div class="up"><label class="sb p" for="pdfFile">PDF अपलोड</label><input id="pdfFile" type="file" accept="application/pdf" hidden><button class="sb" id="ocrBtn" type="button" disabled>OCR</button><p id="upMsg"></p></div>
 <div class="section">आवेदक का विवरण / Applicant Details</div>
 <div class="field"><label for="gender">Gender / लिंग</label><select id="gender"><option value="">Select Gender</option><option value="male">पुरुष / Male</option><option value="female">स्त्री / Female</option><option value="third">तृतीय लिंग / Third Gender</option></select></div>
 <div class="field"><label for="nameEn">Name of Applicant (English)</label><input id="nameEn" autocomplete="name"></div>
@@ -2112,18 +2117,34 @@ renderHist();
 <div class="field"><label for="email">Email of Applicant / ईमेल आईडी</label><input id="email" type="email" placeholder="name@example.com"></div>
 <div class="section">पता / Address</div>
 <div class="field"><label for="village">ग्राम (Village) / मोहल्ला (Town)</label><input id="village" placeholder="हिंदी या English में एक ही बार लिखें"><div class="hint">आप जिस भाषा में लिखेंगे, उसी भाषा में RTPS फॉर्म में भरा जाएगा।</div></div>
+<div class="field"><label for="postOffice">डाकघर (Post Office)</label><input id="postOffice" placeholder="डाकघर का नाम"></div>
+<div class="field"><label for="ward">वार्ड संख्या (Ward No.)</label><input id="ward" inputmode="numeric" placeholder="वार्ड नंबर"></div>
+<div class="field"><label for="pin">पिन कोड / Pin Code</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="6 अंकों का पिन कोड"></div>
+<div class="section">आय का विवरण / Income Details</div>
+<div class="field"><label for="govIncome">सरकारी सेवा से आय (रुपये)</label><input id="govIncome" type="number" min="0" step="0.01" inputmode="decimal" placeholder="राशि भरें"></div>
+<div class="field"><label for="agriIncome">कृषि से आय (रुपये)</label><input id="agriIncome" type="number" min="0" step="0.01" inputmode="decimal" placeholder="राशि भरें"></div>
+<div class="field"><label for="businessIncome">व्यवसाय से आय (रुपये)</label><input id="businessIncome" type="number" min="0" step="0.01" inputmode="decimal" placeholder="राशि भरें"></div>
+<div class="field"><label for="otherIncome">अन्य स्रोतों से आय (रुपये)</label><input id="otherIncome" type="number" min="0" step="0.01" inputmode="decimal" placeholder="राशि भरें"></div>
+<div class="field"><label for="totalIncome">कुल वार्षिक आय (रुपये) – अपने-आप जोड़ी जाएगी</label><input id="totalIncome" type="number" readonly placeholder="चारों आय का कुल योग"></div>
+<div class="section">आवेदक की फोटो / Applicant Photo</div>
+<div class="field"><label for="photo">फोटो अपलोड करें</label><input id="photo" type="file" accept="image/*"><div class="hint">फोटो JSON फाइल के अंदर सेव होगी। Extension में JSON Import करने पर फोटो वापस फॉर्म में लगाने के लिए उपलब्ध होगी।</div><img id="photoPreview" alt="Photo preview" style="display:none;max-width:130px;max-height:160px;margin-top:10px;border:1px solid #cbd4e1;border-radius:8px;object-fit:contain"></div>
 <button class="btn" id="download" type="button">JSON फाइल डाउनलोड करें</button>
 <button class="btn send" id="send" type="button">📤 Send Extension</button>
 <div id="msg" role="status"></div>
-<p class="note">Send Extension: JSON आपकी User ID के Inbox में जाता है। PC बंद हो तो भी सुरक्षित रहता है, और PC/Chrome चालू होने पर Extension में अपने-आप सेव हो जाता है। पुरानी JSON डाउनलोड/Import सुविधा वैसी ही है।</p>
+<p class="note">Send Extension: JSON आपकी User ID के Inbox में जाता है; PC बंद हो तो भी सुरक्षित रहता है और Extension चालू होने पर अपने-आप सेव हो जाता है। (बहुत बड़ी फोटो हो तो भेजते समय अपने-आप छोटी की जाती है; डाउनलोड वाली फाइल में फोटो जैसी है वैसी रहती है।) यह फाइल Extension के मौजूदा Profiles Import फॉर्मेट में बनती है। इसे Extension के Import विकल्प से चुनें। खाली फील्ड Import में शामिल नहीं होंगे।</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[​-‍﻿]/g,'').replace(/[\s_*:：\-\/().]+/g,'');
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/[\s_*:：\-\/().]+/g,'');
+let selectedPhoto=null;
+const incomeIds=['govIncome','agriIncome','businessIncome','otherIncome'];
+function updateTotalIncome(){const total=incomeIds.reduce((sum,id)=>sum+(parseFloat($(id).value)||0),0);$('totalIncome').value=total?String(Number(total.toFixed(2))):'';}
+incomeIds.forEach(id=>$(id).addEventListener('input',updateTotalIncome));
+$('photo').addEventListener('change',()=>{const file=$('photo').files&&$('photo').files[0];selectedPhoto=null;if(!file){$('photoPreview').style.display='none';return;}if(!file.type.startsWith('image/')){alert('कृपया image file चुनें।');$('photo').value='';$('photoPreview').style.display='none';return;}const reader=new FileReader();reader.onload=()=>{selectedPhoto={name:file.name,type:file.type,size:file.size,dataUrl:reader.result};$('photoPreview').src=reader.result;$('photoPreview').style.display='block';};reader.onerror=()=>alert('फोटो पढ़ी नहीं जा सकी। दोबारा चुनें।');reader.readAsDataURL(file);});
 function add(data,label,value,type='text',extra={}){if(value===undefined||value===null||String(value).trim()==='')return;data[norm(label)]={value,label,id:'',name:'',group:'',type,...extra};}
-function say(t,cls){const m=$('msg');m.textContent=t;m.className=cls||'';}
+function say(x,c){const m=$('msg');m.textContent=x;m.className=c||'';}
 function build(){
- const profile=($('profile').value||'RTPS Profile').trim();const f={};
+ const applicantName=($('nameEn').value||'').trim();const firstName=(applicantName.split(/\s+/)[0]||'RTPS').replace(/[^a-zA-Z0-9_-]/g,'');const mobile=($('mobile').value||'0000000000').replace(/\D/g,'');const profile=firstName+' '+mobile;const f={};
  add(f,'Name of Applicant',$('nameEn').value);add(f,'आवेदक / आवेदिका का नाम',$('nameHi').value);
  add(f,'Name of Father',$('fatherEn').value);add(f,'पिता का नाम',$('fatherHi').value);
  add(f,'Name of Mother',$('motherEn').value);add(f,'माता का नाम',$('motherHi').value);
@@ -2131,6 +2152,7 @@ function build(){
  add(f,'आवेदक का मोबाइल संख्या / Mobile No. of Applicant',$('mobile').value);
  add(f,'आवेदक का ईमेल / Email of Applicant',$('email').value);
  add(f,'ग्राम (Village) / मोहल्ला (Town)',$('village').value);
+ add(f,'डाकघर (Post Office)',$('postOffice').value);
  const gender=$('gender').value;
  const fixedFields=[];
  const fixed=(targetLabel,value,type='text',extra={})=>{
@@ -2147,18 +2169,24 @@ function build(){
  fixed('पति का नाम',$('husbandHi').value);
  fixed('आवेदक का मोबाइल संख्या / Mobile No. of Applicant',$('mobile').value);
  fixed('आवेदक का ईमेल / Email of Applicant',$('email').value);
+ fixed('वार्ड संख्या / Ward No.',$('ward').value);
  fixed('ग्राम (Village) / मोहल्ला (Town)',$('village').value);
+ fixed('डाक घर / Post office',$('postOffice').value);
+ fixed('पिन कोड',($('pin').value||'').replace(/\D/g,'').slice(0,6));
+ const incomeLabels=[['सरकारी सेवा से आय / Income from Govt. Service',$('govIncome').value],['कृषि से आय / Income from Agriculture',$('agriIncome').value],['व्यवसायिक आय / Income from Business',$('businessIncome').value],['अन्य स्रोतों से आय / Income from Other Sources',$('otherIncome').value]];
+ let hasIncome=false;
+ for(const [label,value] of incomeLabels){if(String(value).trim()!==''){fixed(label,Number(value),'number');hasIncome=true;}}
+ if(hasIncome) fixed('कुल आय (वार्षिक) / Total income (Annual)',Number($('totalIncome').value||0),'number');
  if(gender){
    const opts=[['male','पुरुष / Male'],['female','स्त्री / Female'],['third','तृतीय लिंग / Third Gender']];
    for(const [v,label] of opts) fixedFields.push({targetLabel:label,type:'radio',checked:v===gender});
  }
- if(!fixedFields.length){say('कम से कम एक जानकारी भरें।','err');return null;}
- const payload={exportedAt:new Date().toISOString(),version:'1.0',generator:'RTPS-MOBILE-GENERATOR-V1',profiles:{[profile]:{formData:{__rtpsFixedMapping:{version:1,fields:fixedFields}},photo:null,documents:[],savedAt:new Date().toISOString(),url:''}}};
- const applicantName=($('nameEn').value||profile).trim();
- const firstName=(applicantName.split(/\s+/)[0]||'RTPS').replace(/[^a-zA-Z0-9_-]/g,'');
- const mobile=($('mobile').value||'0000000000').replace(/\D/g,'');
+ // Keep legacy-compatible formData so the profile imports normally, while
+ // the marker activates exact label mapping only for this generator file.
+ if(!fixedFields.length&&!selectedPhoto){say('कम से कम एक जानकारी या फोटो भरें।','err');return null;}
+ const payload={exportedAt:new Date().toISOString(),version:'1.0',generator:'RTPS-MOBILE-GENERATOR-V1',profiles:{[profile]:{formData:{__rtpsFixedMapping:{version:1,fields:fixedFields}},photo:selectedPhoto,documents:[],savedAt:new Date().toISOString(),url:''}}};
  const meta={profile:profile,name:($('nameEn').value||$('nameHi').value||profile).trim(),mobile:($('mobile').value||'').replace(/\D/g,''),village:($('village').value||'').trim()};
- return {payload,meta,fileName:(firstName||'RTPS')+' '+mobile+'.json'};
+ return {payload,meta,fileName:profile+'.json'};
 }
 $('download').addEventListener('click',()=>{
  const b=build();if(!b)return;
@@ -2166,19 +2194,282 @@ $('download').addEventListener('click',()=>{
  if(window.parent&&window.parent.apSaveBlob){window.parent.apSaveBlob(blob,b.fileName);}
  else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=b.fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 });
+function loadImg(src){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src;});}
+async function shrinkPhoto(p,maxBytes){
+ const im=await loadImg(p.dataUrl);let w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;
+ const side=Math.max(w,h);if(side>900){const k=900/side;w=Math.round(w*k);h=Math.round(h*k);}
+ let best=null;
+ for(let round=0;round<8;round++){
+  const c=document.createElement('canvas');c.width=Math.max(200,w);c.height=Math.max(200,h);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  for(const q of [0.9,0.8,0.7,0.6,0.5,0.4]){const d=c.toDataURL('image/jpeg',q);const bytes=Math.floor((d.length-23)*0.75);best={d,bytes};if(bytes<=maxBytes)return {name:(p.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',size:bytes,dataUrl:d};}
+  w=Math.round(w*0.8);h=Math.round(h*0.8);
+ }
+ return {name:(p.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',size:best.bytes,dataUrl:best.d};
+}
 $('send').addEventListener('click',async()=>{
  const b=build();if(!b)return;
  const btn=$('send');
  if(!(window.parent&&window.parent.apRtpsSend)){say('Send सुविधा लोड नहीं हुई। ऐप दोबारा खोलें।','err');return;}
  btn.disabled=true;say('भेज रहे हैं…','');
  try{
-  const r=await window.parent.apRtpsSend(JSON.stringify(b.payload),b.meta);
-  say('✅ भेज दिया गया ('+r.uid+')। PC चालू होने पर Extension में अपने-आप सेव हो जाएगा।','ok');
+  let note='';
+  const prof=b.payload.profiles[b.meta.profile];
+  if(JSON.stringify(b.payload).length>600000&&prof&&prof.photo){prof.photo=await shrinkPhoto(prof.photo,350*1024);note=' (फोटो भेजने के लिए छोटी की गई: '+Math.round(prof.photo.size/1024)+' KB)';}
+  const str=JSON.stringify(b.payload);
+  if(str.length>780000)throw new Error('JSON बहुत बड़ा है। छोटी फोटो चुनें।');
+  const r=await window.parent.apRtpsSend(str,b.meta);
+  say('✅ भेज दिया गया ('+r.uid+')। PC चालू होने पर Extension में अपने-आप सेव हो जाएगा।'+note,'ok');
  }catch(e){say('❌ '+(e&&e.message||e),'err');}
  btn.disabled=false;
 });
-</scr@@ipt></body></html>
-</script>
+</scr@@ipt>
+<script>
+const RP=(function(){
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const TYPES={income:'आय प्रमाण-पत्र',caste:'जाति प्रमाण-पत्र',res:'निवास प्रमाण-पत्र'};
+const BASE=[['name_en','Name'],['name_hi','नाम'],['father_en',"Father's Name"],['father_hi','पिता का नाम'],['mother_en',"Mother's Name"],['mother_hi','माता का नाम']];
+const BASE_H=[['husband_en',"Husband's Name"],['husband_hi','पति का नाम']];
+const baseFor=d=>d.husband_en||d.husband_hi?[...BASE,...BASE_H]:BASE;
+const ADDR=[['village','गाँव / मोहल्ला / नगर'],['panchayat','ग्राम पंचायत'],['ward','वार्ड संख्या'],['post','डाकघर'],['pin','पिनकोड'],['ps','थाना'],['block','प्रखंड'],['subdiv','अनुमंडल'],['district','जिला'],['state','राज्य']];
+const addrFor=d=>d.kind==='app'?ADDR:ADDR.filter(a=>a[0]!=='panchayat');
+const APPX=[['gender','लिंग / Gender'],['mobile','मोबाइल नंबर'],['email','ई-मेल']];
+const ADDR_EN=[['state_en','State'],['district_en','District'],['subdiv_en','Subdivision'],['block_en','Block'],['ps_en','Police Station']];
+const EXTRA={
+ income:[['gov','सरकारी सेवा से आय'],['biz','व्यवसाय से आय'],['agri','कृषि से आय'],['other','अन्य स्रोतों से आय'],['total','कुल वार्षिक आय']],
+ caste:[['community','जाति / समुदाय'],['category','वर्ग'],['sched','अनुसूची'],['serial','अनुक्रमांक'],['present','वर्तमान निवास का पता']],
+ res:[]
+};
+const HI_KEYS=['panchayat','husband_hi','name_hi','father_hi','mother_hi','village','post','ps','block','subdiv','district','state','community','present'];
+const chk=(k,v)=>HI_KEYS.includes(k)&&bad(v);
+const bad=v=>!!v&&/[&'*#$%!@^|()]|ं\s|(^|\s)[क-ह]\s|ृ\s|[क-ह][अ-औ]|[क-ह]\s+[ा-ौ]/.test(v);
+const undouble=t=>t.replace(/\S+/g,w=>{const h=w.length/2;return h>=2&&Number.isInteger(h)&&w.slice(0,h)===w.slice(h)?w.slice(0,h):w});
+const dedupe=v=>undouble((v||'').replace(/^(\S+)(?:\s+\1)+$/,'$1')).replace(/(^|\s)संह(?=\s|$)/g,'$1सिंह').replace(/कु\s+मा/g,'कुमा').trim();
+const cleanState=v=>{const m=v.match(/bihar|ब[िी]?हार/i);if(m)return /bihar/i.test(m[0])?m[0]:'बिहार';return v.split(/\s*[-–]\s*/).pop().replace(/\s+(?:के|एवं|में|म)\s.*$/,'').replace(/\s+(?:स्थायी|निवास|समुदाय|सद).*$/,'').trim()};
+const norm=x=>(x||'').normalize('NFD').replace(/\u093C/g,'').replace(/\s+/g,' ').trim();
+const skel=x=>(x||'').normalize('NFD').replace(/[^\u0915-\u0939\u0958-\u095F]/g,'');
+const lev=(a,b)=>{const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]};
+const sim=(a,b)=>{a=skel(a);b=skel(b);const L=Math.max(a.length,b.length);return L?1-lev(a,b)/L:0};
+const junk=o=>(o||'').replace(/[\u0964\u0965]/g,'').replace(/[^\u0900-\u097F\s]/g,'').replace(/\s+/g,' ').trim();
+const cleanO=o=>!/[A-Za-z&'*#$%!@^|]/.test(o)&&!bad(o);
+
+function fix(t){
+  if(!/(^|[\s(,])ि/.test(t))return t; // visual-order matra garble
+  return t.replace(/ि((?:[क-ह]\u094D)*[क-ह])/g,'$1ि');
+}
+function segs(s){
+  const o={};
+  s=s.replace(/\s*,?\s*(?=(?:डाकघर|थाना|पिनकोड|वार्ड|प्रखंड|अनुमंडल|जिला|राज्य)\s*[-–])/g,', ');
+  let first=true;
+  for(const seg of s.split(',')){
+    const isFirst=first;first=false;
+    const m=seg.match(/^(.*?)\s*[-–]\s*(.+)$/); if(!m)continue;
+    const k=m[1].trim(),v=dedupe(m[2].trim().replace(/\s+(?:के|एवं|में|म)\s.*$/,'').replace(/\s+थान\s*:.*$/,'').replace(/\s+ह\s*[|।].*$/,'').replace(/\s*[|।].*$/,'').trim());
+    let key=null;
+    if(/डाकघर/.test(k))key='post';else if(/कोड/.test(k))key='pin';else if(/वाड|वार्ड/.test(k))key='ward';
+    else if(/थाना/.test(k))key='ps';else if(/अनुम/.test(k))key='subdiv';else if(/जला|जिला/.test(k))key='district';
+    else if(/^रा/.test(k))key='state';else if(/ाम|नगर|मो/.test(k)||isFirst)key='village';else if(/ख/.test(k))key='block';
+    if(key&&!(key in o))o[key]=key==='pin'||key==='ward'?(v.match(/\d+/)||[''])[0]:key==='state'?cleanState(v):v;
+  }
+  return o;
+}
+function compose(d){
+  return [d.village,d.panchayat&&'पंचायत '+d.panchayat,d.ward&&'वार्ड '+d.ward,d.post&&'डाकघर '+d.post,d.ps&&'थाना '+d.ps,d.block&&'प्रखंड '+d.block,d.subdiv&&'अनुमंडल '+d.subdiv,d.district&&'जिला '+d.district,d.state].filter(Boolean).join(', ')+(d.pin?' - '+d.pin:'');
+}
+function parse(raw){
+  let t=fix(undouble(raw.replace(/\s+/g,' ').replace(/\(\s+/g,'(').replace(/\s+\)/g,')')));
+  t=t.replace(/([\u0915-\u0939])\s+([\u093E\u0940-\u094C])\s+/g,'$1$2 ');
+  t=t.replace(/([\u0900-\u097F])\(([क-ह])/g,'$1न्$2');
+  t=t.replace(/([\u0900-\u097F])1(?=[\u0900-\u097F])/g,'$1म्'); // टूटा 'म्' (हिर1मा → हिरम्मा) // टूटा 'न्' (वृ(दावन → वृन्दावन)
+  const d={};
+  d.type=/BICCO|Income Certificate/i.test(t)?'income':/BCCCO|Caste Certificate/i.test(t)?'caste':/BRCCO|Residence Certificate/i.test(t)?'res':'';
+  d.certno=(t.match(/B[A-Z]{2}CO\/\d{4}\/\d+/)||[''])[0];
+  d.date=(t.match(/\d{2}\/\d{2}\/\d{4}/)||[''])[0];
+  d.circle=(t.match(/Circle\s*:\s*([^\s,]+)/)||[])[1]||'';
+  let hd=(t.match(/District\s*:\s*([^,]+)/)||[])[1]; if(hd)d.district=hd.trim();
+  let hs=(t.match(/Sub-Division\s*:\s*([^,]+)/)||[])[1]; if(hs)d.subdiv=hs.trim();
+  const m=t.match(/\(([^()]+)\)\s*,?\s*\S+\s*\(Father\)\s*([^()]*?)\s*\(([^()]+)\)\s*,?\s*\S+\s*\(Mother\)\s*([^()]*?)\s*\(([^()]+)\)/);
+  let addr='';
+  const toks=[];[...t.matchAll(/\(([A-Za-z][A-Za-z .'-]{2,})\)/g)].forEach(x=>{const v=x[1].trim();if(!/^(Father|Mother|Husband|Signature|Name|Revenue)/i.test(v)&&!toks.includes(v))toks.push(v)});
+  [d.name_en,d.father_en,d.mother_en]=[toks[0]||'',toks[1]||'',toks[2]||''];
+  if(m){
+    d.father_hi=m[2].trim();d.mother_hi=m[4].trim();
+    const before=t.slice(0,m.index);
+    const h=before.match(/है\s*कि\s+([^()]+)$/);
+    d.name_hi=(h?h[1]:before.split(' ').slice(-2).join(' ')).trim().replace(/कु\s+मा/g,'कुमा');
+    addr=t.slice(m.index+m[0].length).replace(/^\s*,?\s*/,'');
+    const hm=addr.match(/^\S+\s*\(Husband\)\s*([^()]*?)\s*\(([^()]+)\)\s*,?\s*/);
+    if(hm){d.husband_hi=hm[1].trim();d.husband_en=hm[2].trim();addr=addr.slice(hm[0].length)}
+  }
+  const sp=addr.split(/\sव\S{0,3}मान\s/);
+  Object.assign(d,segs(sp[0]));
+  if(hd&&!d.district)d.district=hd.trim();
+  if(!d.block&&d.circle)d.block=d.circle;
+  if(d.type==='caste'){
+    d.community=((t.match(/के\s+(\S+)\s+समुदाय/)||[])[1]||'');
+    d.category=((t.match(/Caste Certificate of (\w+)/)||[])[1]||'')+((/\sवग\s*\(/.test(t)||/वर्ग/.test(t))?' (पिछड़ा वर्ग)':'');
+    d.sched=(t.match(/अनुसूची\s*-\s*(\d+)/)||[])[1]||'';
+    d.serial=(t.match(/मांक\s*(\d+)/)||[])[1]||'';
+    if(sp[1]){const p=segs(sp[1].replace(/^म\S*\s*/,''));d.present=compose(p);}
+  }
+  if(d.type==='income'){
+    const a=[...t.matchAll(/₹\s*(\d+)/g)].map(x=>x[1]);
+    [d.gov,d.biz,d.agri,d.other,d.total]=[a[0]||'',a[1]||'',a[2]||'',a[3]||'',a[4]||''];
+  }
+  for(const k of HI_KEYS)if(d[k])d[k]=dedupe(d[k]);
+  d.address=compose(d);
+  return d;
+}
+const bi=v=>{const i=v.lastIndexOf(' / ');return i<0?[v.trim(),'']:[v.slice(0,i).trim(),v.slice(i+3).trim()]};
+const fv=(t,label)=>{const m=t.match(new RegExp(label+'\\s*:\\s*(.*?)(?=\\s\\d{1,2}\\s*\\.\\s|$)'));return m?m[1].trim():''};
+const nm=v=>{const m=v.match(/^(.*?)\s*\(([^()]*)\)\s*$/);return m?[m[1].trim(),m[2].trim()]:[v.trim(),'']};
+function parseApp(raw){ // आवेदन पावती + Form-XII
+  let t=fix(raw.replace(/\s+/g,' '));
+  t=t.replace(/([\u0915-\u0939])\s+([\u093E\u0940-\u094C])\s+/g,'$1$2 ');
+  t=t.replace(/([\u0900-\u097F])\(([क-ह])/g,'$1न्$2');
+  const d={kind:'app'};
+  d.certno=(t.match(/B[A-Z]{2}CO\/\d{4}\/\d+/)||[''])[0];
+  d.type=/BICCO/.test(d.certno)||/Income/i.test(t)?'income':/BCCCO/.test(d.certno)||/Caste/i.test(t)?'caste':'res';
+  const ds=[...t.matchAll(/\d{2}\/\d{2}\/\d{4}/g)].map(x=>x[0]);
+  d.date=ds[0]||'';d.proposed=ds.find(x=>x!==d.date)||'';
+  [d.name_hi,d.name_en]=nm(fv(t,'\\(Name of Applicant\\)'));
+  [d.father_hi,d.father_en]=nm(fv(t,'\\(Name of Father\\)'));
+  [d.husband_hi,d.husband_en]=nm(fv(t,'\\(Name of Husband\\)'));
+  [d.mother_hi,d.mother_en]=nm(fv(t,'\\(Name of Mother\\)'));
+  const gv=fv(t,'Gender');
+  d.gender=(gv.match(/Male|Female|Transgender|Other/i)||[''])[0];
+  if(d.gender)d.gender=d.gender[0].toUpperCase()+d.gender.slice(1).toLowerCase();
+  d.mobile=((fv(t,'Mobile No\\. of Applicant').match(/\d{10}/)||t.match(/(?<!\d)[6-9]\d{9}(?!\d)/)||[''])[0]);
+  d.email=(fv(t,'Email of Applicant').match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)||t.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)||[''])[0];
+  [d.state,d.state_en]=bi(fv(t,'\\/\\s*State'));
+  [d.district,d.district_en]=bi(fv(t,'\\/\\s*District'));
+  [d.subdiv,d.subdiv_en]=bi(fv(t,'\\/\\s*Subdivision'));
+  [d.block,d.block_en]=bi(fv(t,'\\/\\s*Block'));
+  d.village=fv(t,'\\(Town\\)');
+  const pv=fv(t,'\\(Ward No\\.\\)'),pm=pv.match(/^(.*?)\s*[\/|]\s*(\d+)\s*$/);
+  if(pm){d.panchayat=pm[1].trim();d.ward=pm[2]}else d.panchayat=pv;
+  d.post=bi(fv(t,'\\/\\s*Post Office'))[0];
+  [d.ps,d.ps_en]=bi(fv(t,'\\/\\s*Police Station'));
+  d.pin=(fv(t,'Pin Code').match(/\d{6}/)||[''])[0];
+  for(const k of ['state_en','district_en','subdiv_en','block_en','ps_en'])delete d[k];
+  d._keep=[];
+  for(const k of HI_KEYS)if(d[k]){
+    if(/[\u0900-\u097F]1(?=[\u0900-\u097F])/.test(d[k])){d[k]=d[k].replace(/([\u0900-\u097F])1(?=[\u0900-\u097F])/g,'$1म्');d._keep.push(k)} // टूटा 'म्' (हिर1मा → हिरम्मा); OCR इसे न बदले
+    d[k]=dedupe(d[k]);
+  }
+  d.address=compose(d);
+  return d;
+}
+function merge(a,b){
+  const r={...a};r._alt={};
+  for(const k of HI_KEYS){
+    const t=a[k],o=junk(b[k]);
+    if((a._keep||[]).includes(k))continue;
+    if(!o||/[A-Za-z]/.test(t||''))continue;
+    if(!t){r[k]=o;continue}
+    if(bad(t)){if(sim(t,o)>=0.4)r[k]=o;continue}
+    if(norm(t)!==norm(o)&&sim(t,o)>=0.6)r[k]=o;
+  }
+  for(const k of ['name_en','father_en','mother_en','husband_en','certno','date','proposed','mobile','email','gender','pin','ward','state_en','district_en','subdiv_en','block_en','ps_en'])if(!r[k]&&b[k])r[k]=b[k];
+  r.address=compose(r);
+  return r;
+}
+
+async function readPdf(file){
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const pages=[],texts=[];
+  for(let i=1;i<=Math.min(pdf.numPages,3);i++){
+    const pg=await pdf.getPage(i);const tc=await pg.getTextContent();
+    pages.push(pg);texts.push(tc.items.map(x=>x.str+(x.hasEOL?' ':'')).join(''));
+  }
+  const all=texts.join(' ');
+  const isApp=/Name of Applicant|Application Form for/i.test(all);
+  let fi=texts.findIndex(x=>/Name of Applicant/i.test(x));if(fi<0)fi=pages.length-1;
+  return {pdf,page:isApp?pages[fi]:pages[0],text:isApp?all:texts[0],isApp};
+}
+let progressCb=()=>{},workerP=null;
+function getWorker(){
+  if(!workerP){
+    workerP=Tesseract.createWorker('hin+eng',1,{logger:m=>{
+      if(m.status==='recognizing text')progressCb('OCR चल रहा है…',m.progress,'rec');
+      else if(/load|initial/.test(m.status))progressCb('OCR तैयार हो रहा है…',m.progress,'load');
+    }});
+    workerP.catch(()=>{workerP=null});
+  }
+  return workerP;
+}
+window.addEventListener('load',()=>{getWorker().catch(()=>{})}); // हिंदी डेटा पहले से पृष्ठभूमि में लोड
+async function ocr(page,setMsg){
+  progressCb=setMsg;progressCb('पेज तैयार हो रहा है…',0,'load');
+  const vp=page.getViewport({scale:3}),c=document.createElement('canvas');
+  c.width=vp.width;c.height=vp.height;
+  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  const w=await getWorker();
+  const r=await w.recognize(c);
+  return r.data.text;
+}
+
+
+return {parse,parseApp,merge,readPdf,ocr};
+})();
+(function(){
+const $=id=>document.getElementById(id);
+const msg=(t,w)=>{const m=$('upMsg');m.textContent=t;m.className=w?'w':''};
+let cur=null;
+document.querySelectorAll('.wrap input:not([type=file]),.wrap select').forEach(e=>e.addEventListener('input',()=>{e.dataset.ed='1'}));
+const setv=(id,v)=>{const e=$(id);if(!e||v===undefined||v===null||String(v).trim()==='')return;if(e.dataset.ed)return;e.value=String(v).trim()};
+function fillFrom(d){
+  const g=(d.gender||'').toLowerCase();
+  if(g&&!$('gender').dataset.ed)$('gender').value=g==='male'?'male':g==='female'?'female':'third';
+  setv('nameEn',d.name_en);setv('nameHi',d.name_hi);
+  setv('fatherEn',d.father_en);setv('fatherHi',d.father_hi);
+  setv('motherEn',d.mother_en);setv('motherHi',d.mother_hi);
+  setv('husbandEn',d.husband_en);setv('husbandHi',d.husband_hi);
+  setv('mobile',(d.mobile||'').replace(/\D/g,'').slice(-10));
+  setv('email',d.email);
+  setv('village',d.village);setv('postOffice',d.post);
+  setv('ward',d.ward);setv('pin',d.pin);
+  if(d.type==='income'){setv('govIncome',d.gov);setv('agriIncome',d.agri);setv('businessIncome',d.biz);setv('otherIncome',d.other);updateTotalIncome()}
+  const w=d.kind==='app'&&/^male$/i.test(d.gender||'')&&(d.husband_en||d.husband_hi);
+  return w;
+}
+let shown=0;
+const ovl=(on,txt,pct)=>{
+  $('ovl').classList.toggle('on',on);if(!on)return;
+  if(pct===0)shown=0;else if(pct!==undefined)shown=Math.max(shown,pct);
+  $('ovlPct').textContent=shown+'%';if(txt)$('ovlTxt').textContent=txt;
+};
+const prog=(label,p,ph)=>ovl(true,label,Math.min(99,Math.round(ph==='rec'?25+p*74:p*25)));
+async function runOcr(){
+  if(!cur)return;$('ocrBtn').disabled=true;ovl(true,'OCR शुरू हो रहा है…',0);
+  try{
+    const o=await RP.ocr(cur.page,prog);
+    ovl(true,'जानकारी भरी जा रही है…',100);
+    const nd=RP.merge(cur.pdf,cur.pdf.kind==='app'?RP.parseApp(o):RP.parse(o));
+    const w=fillFrom(nd);
+    msg(w?'OCR पूरा हुआ। ध्यान दें: लिंग "Male" है पर पति का नाम भी भरा है — जाँच लें।':'OCR पूरा हुआ। हिंदी जानकारी एक बार जाँच लें।',!!w);
+  }catch(e){
+    const w=fillFrom(cur.pdf);
+    msg('OCR नहीं चला (इंटरनेट जाँचें)। PDF से जो पढ़ा गया वही भरा है, हिंदी जाँच लें।',true);
+  }
+  await new Promise(r=>setTimeout(r,350));ovl(false);$('ocrBtn').disabled=false;
+}
+$('pdfFile').addEventListener('change',async function(){
+  const f=this.files&&this.files[0];this.value='';if(!f)return;
+  msg('PDF पढ़ा जा रहा है…');ovl(true,'PDF पढ़ा जा रहा है…',0);
+  try{
+    const r=await RP.readPdf(f);
+    const d=r.isApp?RP.parseApp(r.text):RP.parse(r.text);
+    if(!d.type&&!d.name_en)throw new Error('format');
+    document.querySelectorAll('.wrap [data-ed]').forEach(e=>delete e.dataset.ed);
+    cur={pdf:d,page:r.page};
+  }catch(e){ovl(false);msg('यह Bihar RTPS PDF जैसा नहीं लगा, या PDF पढ़ा नहीं जा सका।',true);return}
+  await runOcr(); // OCR पूरा होने के बाद ही फ़ील्ड भरते हैं
+});
+$('ocrBtn').addEventListener('click',runOcr);
+})();
+</scr@@ipt></body></html></script>
 <script type="text/plain" id="tool-loc"><!DOCTYPE html>
 <html lang="hi">
 <head>

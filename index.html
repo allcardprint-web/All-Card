@@ -2059,15 +2059,24 @@ renderHist();
 (function(){
  var CFG={apiKey:'AIzaSyCz-bfoFGPV1CVYJbCMfI3i8gm8Dy-ARJs',authDomain:'rtps-license-manager.firebaseapp.com',projectId:'rtps-license-manager'};
  function rtpsApp(){try{return firebase.app('rtps')}catch(e){return firebase.initializeApp(CFG,'rtps')}}
+ /* Generator khulte hi Firebase login + User ID pehle se taiyar (Send dabate hi seedha bhejna) */
+ window.apRtpsWarm=function(){try{
+  if(!window.firebase)return;var u=(typeof G!=='undefined'&&G.cur)?G.cur:null;if(!u||!u.uid)return;
+  var au=rtpsApp().auth();if(!au.currentUser&&!window.__rtpsAuth){window.__rtpsAuth=au.signInAnonymously().catch(function(){}).then(function(){window.__rtpsAuth=null})}
+  if(!(window.__rtpsExt&&window.__rtpsExt.uid===u.uid)){SB.get().then(function(dd){var me=dd.users.find(function(x){return x.uid===u.uid});window.__rtpsExt={uid:u.uid,ext:String((me&&me.extId)||u.extId||'').trim()}}).catch(function(){})}
+ }catch(e){}};
  window.apRtpsSend=async function(jsonStr,meta){
   var u=(typeof G!=='undefined'&&G.cur)?G.cur:null;
   if(!u||!u.uid)throw new Error('पहले अपनी ID से login करें।');
   if(!window.firebase)throw new Error('Firebase लोड नहीं हुआ। इंटरनेट देखें।');
   if(!navigator.onLine)throw new Error('इंटरनेट बंद है।');
   if(String(jsonStr||'').length>800000)throw new Error('JSON बहुत बड़ा है।');
-  var ext='';try{var dd=await SB.get(),me=dd.users.find(function(x){return x.uid===u.uid});ext=String((me&&me.extId)||u.extId||'').trim()}catch(e){ext=String(u.extId||'').trim()}
+  /* Tez Send: Extension User ID har baar poora admin data (SB.get) laakar nahi dhundte — ek baar nikal kar yaad rakhte hain. */
+  var ext='';
+  if(window.__rtpsExt&&window.__rtpsExt.uid===u.uid){ext=window.__rtpsExt.ext}
+  else{try{var dd=await SB.get(),me=dd.users.find(function(x){return x.uid===u.uid});ext=String((me&&me.extId)||u.extId||'').trim();window.__rtpsExt={uid:u.uid,ext:ext}}catch(e){ext=String(u.extId||'').trim()}}
   var uid=String(ext||u.uid).trim().toUpperCase(),app=rtpsApp(),au=app.auth();
-  if(!au.currentUser)await au.signInAnonymously();
+  if(!au.currentUser)await (window.__rtpsAuth||au.signInAnonymously());
   var db=app.firestore(),id=Date.now().toString(36)+Math.random().toString(36).slice(2,7),now=Date.now();
   meta=meta||{};
   var log={uid:uid,senderName:String(u.name||''),name:String(meta.name||'').slice(0,80),mobile:String(meta.mobile||'').slice(0,15),village:String(meta.village||'').slice(0,80),profile:String(meta.profile||'').slice(0,80),status:'sent',createdAt:now};
@@ -2078,6 +2087,7 @@ renderHist();
    b.set(db.doc('inboxLog/'+id),log);
    await b.commit();
   }catch(e){
+   window.__rtpsExt=null;   // galat/badli hui ID ho sakti hai — agli baar fir se dekho
    if(e&&e.code==='permission-denied')throw new Error('यह User ID ('+uid+') Extension के License Manager में नहीं मिली, या Firebase Rules अभी Publish नहीं हुए।');
    throw e;
   }
@@ -2284,6 +2294,7 @@ async function shrinkPhoto(p,maxBytes){
  }
  return {name:(p.name||'photo').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',size:best.bytes,dataUrl:best.d};
 }
+try{window.parent&&window.parent.apRtpsWarm&&window.parent.apRtpsWarm()}catch(e){}
 $('send').addEventListener('click',async()=>{
  const b=build();if(!b)return;
  const btn=$('send');
